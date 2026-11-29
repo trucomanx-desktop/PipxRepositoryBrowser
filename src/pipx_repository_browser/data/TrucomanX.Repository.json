@@ -3,6 +3,17 @@
     "author": "TrucomanX",
     "packages": [
         {
+            "name": "tex_writer_studio",
+            "icon": "https://raw.githubusercontent.com/trucomanx-desktop/TexWriterStudio/refs/heads/main/src/tex_writer_studio/icons/logo.png",
+            "screenshots": [
+                "https://raw.githubusercontent.com/trucomanx-desktop/TexWriterStudio/main/screenshot.png"
+            ],
+            "categories": [
+                "Research Writing"
+            ],
+            "enabled": true
+        },
+        {
             "name": "detection_dataset_annotator",
             "icon": "https://raw.githubusercontent.com/trucomanx-desktop/DetectionDatasetAnnotator/refs/heads/main/src/detection_dataset_annotator/icons/logo.png",
             "screenshots": [
