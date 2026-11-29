@@ -238,6 +238,7 @@ def _load_default_repository() -> dict:
             return json.load(f)
 
 DEFAULT_REPOSITORY_PATH = os.path.join(REPOSITORIES_DIR, "TrucomanX.Repository.json")
+os.makedirs(REPOSITORIES_DIR, exist_ok=True)
 
 repository_files = list(Path(REPOSITORIES_DIR).glob("*.json")) if os.path.isdir(REPOSITORIES_DIR) else []
 
