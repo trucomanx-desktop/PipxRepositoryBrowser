@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pipx_repository_browser"
-version = "0.1.10"
+version = "0.1.11"
 description = "Browse curated Python package repositories and manage installations with pipx."
 readme = "README.md"
 authors = [{name = "Fernando Pujaico Rivera", email = "fernando.pujaico.rivera@gmail.com"}]
@@ -16,7 +16,7 @@ classifiers = [
 ]
 license = "GPL-3.0-only WITH Classpath-Exception-2.0 OR BSD-3-Clause"
 license-files = ["LICENSE"]
-keywords = ["package", "market"]
+keywords = ["store", "software", "repository", "market", "python", "desktop", "package"]
 dependencies = [
     "PyQt5"
 ]

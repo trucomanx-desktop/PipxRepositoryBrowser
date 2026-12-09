@@ -1071,34 +1071,66 @@ class MainWindow(QMainWindow):
 def main():
     signal.signal(signal.SIGINT, signal.SIG_DFL)
        
+
     icon_path=resource_path("icons", "logo.png")
-    extras="" 
+    extras=""
+    keywords=";".join(about.__keywords__)
+    directory_name     = "ResearchTools"
+    directory_basename = "research-tools"
+    directory_longname = "Scientific research"
+    directory_comment  = "Tools for Writing and Research Support"
+    categories=f"Education;{directory_name};"
     
-    create_desktop_directory()    
-    create_desktop_menu()
+    create_desktop_directory(   directory_name = directory_name,
+                                long_name = directory_longname,
+                                comment = directory_comment   )
+    
+    create_desktop_menu(    directory_name = directory_name,
+                            basename = directory_basename  )
+    
     create_desktop_file(os.path.join("~",".local","share","applications"), 
                         program_name=about.__program_name__,
                         extras=extras,
+                        keywords=keywords,
+                        categories=categories,
                         icon_path=icon_path)
     
     for n in range(len(sys.argv)):
         if sys.argv[n] == "--autostart":
-            create_desktop_directory(overwrite = True)
-            create_desktop_menu(overwrite = True)
+            create_desktop_directory(   directory_name = directory_name,
+                                        long_name = directory_longname,
+                                        comment = directory_comment,
+                                        overwrite = True)
+            
+            create_desktop_menu(directory_name = directory_name,
+                                basename = directory_basename,
+                                overwrite = True )
+            
             create_desktop_file(os.path.join("~",".config","autostart"), 
                                 overwrite=True, 
                                 program_name=about.__program_name__,
                                 extras=extras,
+                                keywords=keywords,
+                                categories=categories,
                                 icon_path=icon_path)
             return
         if sys.argv[n] == "--applications":
-            create_desktop_directory(overwrite = True)
-            create_desktop_menu(overwrite = True)
+            create_desktop_directory(   directory_name = directory_name,
+                                        long_name = directory_longname,
+                                        comment = directory_comment,
+                                        overwrite = True)
+            
+            create_desktop_menu(directory_name = directory_name,
+                                basename = directory_basename,
+                                overwrite = True )
+            
             create_desktop_file(os.path.join("~",".local","share","applications"), 
                                 overwrite=True, 
                                 program_name=about.__program_name__,
                                 extras=extras,
-                                icon_path=icon_path)
+                                keywords=keywords,
+                                categories=categories,
+                                icon_path=icon_path )
             return
     
     app = QApplication(sys.argv)
