@@ -584,6 +584,8 @@ class MainWindow(QMainWindow):
         self.progress = QProgressBar()
         self.progress.setVisible(False)
         self.stack = QStackedWidget()
+        # Do not let a page's size hint impose a minimum size on the window.
+        self.stack.setMinimumSize(0, 0)
         self.list_page = QWidget()
         self.list_layout = QVBoxLayout(self.list_page)
         self.list_layout.addWidget(self.search)
@@ -654,7 +656,10 @@ class MainWindow(QMainWindow):
         self.launch_apps_section.setVisible(False)
 
         self.screenshot_label = QLabel(alignment=Qt.AlignCenter)
-        self.screenshot_label.setMinimumHeight(260)
+        # The screenshot can use the available space, but must not force a
+        # large minimum height on low-resolution displays.
+        self.screenshot_label.setMinimumHeight(0)
+        self.screenshot_label.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         shot_buttons = QHBoxLayout()
         previous_button = QPushButton(CONFIG["button_previous_screenshot"])
         previous_button.setToolTip(CONFIG["screenshot_previous_tooltip"])
@@ -674,7 +679,15 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.metadata)
         layout.addWidget(self.launch_apps_section)
         layout.addStretch()
-        return page
+
+        # Package metadata and screenshots can be taller than the available
+        # screen. Keep the detail page scrollable so the main window remains
+        # resizable, including after navigating back to the package list.
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setMinimumSize(0, 0)
+        scroll.setWidget(page)
+        return scroll
 
     def load_repositories(self) -> None:
         self.refresh_action.setEnabled(False)
