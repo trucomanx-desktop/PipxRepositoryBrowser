@@ -679,7 +679,6 @@ class MainWindow(QMainWindow):
         content_layout.addWidget(self.screenshot_label)
         content_layout.addLayout(shot_buttons)
         content_layout.addWidget(self.metadata)
-        content_layout.addWidget(self.launch_apps_section)
         content_layout.addStretch()
 
         # Keep the actions fixed while allowing the package details to scroll.
@@ -689,6 +688,7 @@ class MainWindow(QMainWindow):
         scroll.setWidget(content)
         layout.addLayout(toolbar)
         layout.addWidget(scroll, 1)
+        layout.addWidget(self.launch_apps_section)
         return page
 
     def load_repositories(self) -> None:
