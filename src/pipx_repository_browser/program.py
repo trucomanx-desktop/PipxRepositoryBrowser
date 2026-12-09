@@ -128,7 +128,7 @@ DEFAULT_CONTENT={
     "about_bugs": "Bugs",
     "button_ok": "OK",
     "window_width": 1024,
-    "window_height": 800,
+    "window_height": 600,
     "pkg_screenshot_size": 800,
     "pkg_icon_size": 80,
     "default_icon_size": 64
