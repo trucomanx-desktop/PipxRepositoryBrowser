@@ -623,6 +623,9 @@ class MainWindow(QMainWindow):
         toolbar.addStretch()
         toolbar.addWidget(self.install_button)
         toolbar.addWidget(self.update_button)
+
+        content = QWidget()
+        content_layout = QVBoxLayout(content)
         header = QHBoxLayout()
         self.detail_icon = QLabel()
         self.detail_icon.setFixedSize(80, 80)
@@ -671,23 +674,22 @@ class MainWindow(QMainWindow):
         shot_buttons.addWidget(previous_button); 
         shot_buttons.addWidget(next_button); 
         shot_buttons.addStretch()
-        layout.addLayout(toolbar)
-        layout.addLayout(header)
-        layout.addWidget(self.summary_metadata)
-        layout.addWidget(self.screenshot_label)
-        layout.addLayout(shot_buttons)
-        layout.addWidget(self.metadata)
-        layout.addWidget(self.launch_apps_section)
-        layout.addStretch()
+        content_layout.addLayout(header)
+        content_layout.addWidget(self.summary_metadata)
+        content_layout.addWidget(self.screenshot_label)
+        content_layout.addLayout(shot_buttons)
+        content_layout.addWidget(self.metadata)
+        content_layout.addWidget(self.launch_apps_section)
+        content_layout.addStretch()
 
-        # Package metadata and screenshots can be taller than the available
-        # screen. Keep the detail page scrollable so the main window remains
-        # resizable, including after navigating back to the package list.
+        # Keep the actions fixed while allowing the package details to scroll.
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setMinimumSize(0, 0)
-        scroll.setWidget(page)
-        return scroll
+        scroll.setWidget(content)
+        layout.addLayout(toolbar)
+        layout.addWidget(scroll, 1)
+        return page
 
     def load_repositories(self) -> None:
         self.refresh_action.setEnabled(False)
