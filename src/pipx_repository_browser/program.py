@@ -18,6 +18,7 @@ from typing import Dict, List, Optional
 from urllib.request import Request, urlopen
 
 from email.utils import parseaddr
+from packaging.version import Version
 
 from PyQt5.QtCore import QObject, QRunnable, QSize, Qt, QThreadPool, QUrl, pyqtSignal
 from PyQt5.QtGui import QColor, QFont, QIcon, QPixmap, QDesktopServices
@@ -306,7 +307,7 @@ def compare_version(version1: str, version2: str) -> bool:
         
         return False
     try:
-        from packaging.version import Version
+        
         res = Version(version1) < Version(version2)
         
         print(f"{version2}>{version1}:",res)
