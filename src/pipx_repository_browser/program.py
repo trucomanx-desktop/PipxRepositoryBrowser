@@ -1075,18 +1075,18 @@ def main():
     icon_path=resource_path("icons", "logo.png")
     extras=""
     keywords=";".join(about.__keywords__)
-    directory_name     = "ResearchTools"
-    directory_basename = "research-tools"
-    directory_longname = "Scientific research"
-    directory_comment  = "Tools for Writing and Research Support"
-    categories=f"Education;{directory_name};"
+    
+    directory_name     = about.__desktop_directory_name__
+    directory_longname = about.__desktop_directory_longname__
+    directory_comment  = about.__desktop_directory_comment__
+    categories         = about.__desktop_categories__
     
     create_desktop_directory(   directory_name = directory_name,
                                 long_name = directory_longname,
                                 comment = directory_comment   )
     
     create_desktop_menu(    directory_name = directory_name,
-                            basename = directory_basename  )
+                            basename = directory_name  )
     
     create_desktop_file(os.path.join("~",".local","share","applications"), 
                         program_name=about.__program_name__,
@@ -1103,7 +1103,7 @@ def main():
                                         overwrite = True)
             
             create_desktop_menu(directory_name = directory_name,
-                                basename = directory_basename,
+                                basename = directory_name,
                                 overwrite = True )
             
             create_desktop_file(os.path.join("~",".config","autostart"), 
@@ -1121,7 +1121,7 @@ def main():
                                         overwrite = True)
             
             create_desktop_menu(directory_name = directory_name,
-                                basename = directory_basename,
+                                basename = directory_name,
                                 overwrite = True )
             
             create_desktop_file(os.path.join("~",".local","share","applications"), 
