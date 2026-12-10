@@ -298,6 +298,28 @@ def normalize_package_name(package_name: str) -> str:
     return package_name.replace("_", "-").lower()
 
 
+def compare_version(version1: str, version2: str) -> bool:
+    """Return true when version1 is older than version2."""
+   
+    if not version1 or not version2:
+        print(f"{version2}>{version1}:",False)
+        
+        return False
+    try:
+        from packaging.version import Version
+        res = Version(version1) < Version(version2)
+        
+        print(f"{version2}>{version1}:",res)
+        
+        return res
+        
+    except Exception:
+        
+        print(f"{version2}>{version1}:",False)
+        
+        return False
+
+
 def pipx_path_value(value) -> str:
     if isinstance(value, dict) and value.get("__type__") == "Path":
         return str(value.get("__Path__") or "")
@@ -393,13 +415,7 @@ class RepositoryPackage:
         """Return true only when both versions are valid and PyPI is newer."""
         info = self.pypi_data.get("info", {}) if self.pypi_data else {}
         latest_version = info.get("version")
-        if not installed_version or not latest_version:
-            return False
-        try:
-            from packaging.version import Version
-            return Version(installed_version) < Version(latest_version)
-        except Exception:
-            return False
+        return compare_version(installed_version, latest_version)
 
 
 class WorkerSignals(QObject):
