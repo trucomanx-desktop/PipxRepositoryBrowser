@@ -3,6 +3,17 @@
     "author": "TrucomanX",
     "packages": [
         {
+            "name": "pipx_repository_browser",
+            "icon": "https://raw.githubusercontent.com/trucomanx-desktop/PipxRepositoryBrowser/refs/heads/main/src/pipx_repository_browser/icons/logo.png",
+            "screenshots": [
+                "https://raw.githubusercontent.com/trucomanx-desktop/PipxRepositoryBrowser/main/screenshot.png"
+            ],
+            "categories": [
+                "Developer"
+            ],
+            "enabled": true
+        },
+        {
             "name": "tex_writer_studio",
             "icon": "https://raw.githubusercontent.com/trucomanx-desktop/TexWriterStudio/refs/heads/main/src/tex_writer_studio/icons/logo.png",
             "screenshots": [
