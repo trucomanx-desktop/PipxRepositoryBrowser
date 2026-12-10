@@ -387,6 +387,18 @@ class RepositoryPackage:
         info = self.pypi_data.get("info", {}) if self.pypi_data else {}
         return info.get("summary") or CONFIG["package_summary_unavailable"]
 
+    def update_available_for(self, installed_version: str) -> bool:
+        """Return true only when both versions are valid and PyPI is newer."""
+        info = self.pypi_data.get("info", {}) if self.pypi_data else {}
+        latest_version = info.get("version")
+        if not installed_version or not latest_version:
+            return False
+        try:
+            from packaging.version import Version
+            return Version(installed_version) < Version(latest_version)
+        except Exception:
+            return False
+
 
 class WorkerSignals(QObject):
     progress = pyqtSignal(int, int, str)
@@ -779,9 +791,12 @@ class MainWindow(QMainWindow):
                 item = QListWidgetItem(QIcon(pixmap_from_data(package.icon_data)), package.name)
                 item.setData(Qt.UserRole, package)
                 item.setToolTip(CONFIG["package_tooltip"].format(summary=package.summary()))
-                if self.is_installed(package.name):
+                installed_data = self.installed_package(package.name)
+                if installed_data:
                     item.setText(CONFIG["package_installed_marker"].format(name=package.name))
-                    item.setBackground(QColor("#dff7e8"))
+                    installed_version_value = installed_data.get("version", "")
+                    is_outdated = package.update_available_for(installed_version_value)
+                    item.setBackground(QColor("#f9dddd" if is_outdated else "#dff7e8"))
                     item.setToolTip(CONFIG["package_installed_tooltip"].format(summary=package.summary()))
                 section.list_widget.addItem(item)
             section.adjust_height()
