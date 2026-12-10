@@ -76,6 +76,8 @@ DEFAULT_CONTENT={
     "toolbar_name": "Main",
     "pipx_home": "",
     "status_pipx_home": "pipx home: {path}",
+    "status_installing_package": "Installing {package}…",
+    "status_updating_package": "Updating {package}…",
     "status_category_saved": "Moved {package} to {category}",
     "error_save_category": "Could not save category change: {error}",
     "label_launch_apps": "Launch applications",
@@ -586,6 +588,7 @@ class MainWindow(QMainWindow):
         self._create_toolbar()
         self._build_ui()
         self.statusBar().showMessage(CONFIG["status_pipx_home"].format(path=PIPX_HOME))
+        self._create_operation_progress()
         self.load_repositories()
 
     def _build_ui(self) -> None:
@@ -943,6 +946,8 @@ class MainWindow(QMainWindow):
             return
         self.install_button.setEnabled(False)
         self.update_button.setEnabled(False)
+        if action in ("install", "upgrade"):
+            self._set_operation_progress(action, self.current_package.name, True)
         worker = PipxCommand(action, self.current_package.name)
         worker.signals.command_finished.connect(self.on_command_finished)
         self.thread_pool.start(worker)
@@ -967,6 +972,7 @@ class MainWindow(QMainWindow):
         dialog.exec_()
 
     def on_command_finished(self, package_name: str, ok: bool, message: str) -> None:
+        self._set_operation_progress("", package_name, False)
         self.installed = load_pipx_installed_packages()
         save_installed_packages(self.installed)
         self.install_button.setEnabled(True)
@@ -974,6 +980,28 @@ class MainWindow(QMainWindow):
         self.install_button.setText(CONFIG["button_uninstall"] if self.is_installed(package_name) else CONFIG["button_install"])
         self.populate_packages()
         self.show_command_output(ok, message)
+
+    def _create_operation_progress(self) -> None:
+        self.operation_status = QLabel()
+        self.operation_progress = QProgressBar()
+        self.operation_progress.setRange(0, 0)
+        self.operation_progress.setTextVisible(False)
+        self.operation_progress.setFixedWidth(150)
+        self.operation_status.hide()
+        self.operation_progress.hide()
+        self.statusBar().addPermanentWidget(self.operation_status)
+        self.statusBar().addPermanentWidget(self.operation_progress)
+
+    def _set_operation_progress(self, action: str, package_name: str, active: bool) -> None:
+        if active:
+            message_key = "status_updating_package" if action == "upgrade" else "status_installing_package"
+            self.operation_status.setText(CONFIG[message_key].format(package=package_name))
+            self.operation_status.show()
+            self.operation_progress.show()
+        else:
+            self.operation_status.clear()
+            self.operation_status.hide()
+            self.operation_progress.hide()
 
     def _create_toolbar(self):
         self.toolbar = self.addToolBar(CONFIG["toolbar_name"])
