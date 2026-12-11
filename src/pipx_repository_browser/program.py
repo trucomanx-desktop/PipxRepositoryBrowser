@@ -89,6 +89,7 @@ DEFAULT_CONTENT={
     "button_install": "Install",
     "button_uninstall": "Uninstall",
     "button_update": "Update",
+    "button_bugs": "Bugs",
     "button_previous_screenshot": "‹",
     "button_next_screenshot": "›",
     "screenshot_previous_tooltip": "Previous screenshot",
@@ -650,11 +651,18 @@ class MainWindow(QMainWindow):
         self.update_button = QPushButton(CONFIG["button_update"])
         self.update_button.setIcon(QIcon(resource_path("icons", "arrow-cw-svgrepo-com.svg")))
         self.update_button.clicked.connect(lambda: self.run_pipx("upgrade"))
+
+        self.bugs_button = QPushButton(CONFIG["button_bugs"])
+        self.bugs_button.setEnabled(False)
+        self.bugs_button.clicked.connect(self.open_bugs_page)
+        self.bugs_url = ""
         
         toolbar.addWidget(self.back_button)
+        toolbar.addWidget(self.bugs_button)
         toolbar.addStretch()
         toolbar.addWidget(self.install_button)
         toolbar.addWidget(self.update_button)
+
 
         content = QWidget()
         content_layout = QVBoxLayout(content)
@@ -860,6 +868,12 @@ class MainWindow(QMainWindow):
         # project urls
         project_urls = info.get("project_urls") or {}
         urls = "<br>".join(f"&nbsp;&nbsp;{key}: <a href='{value}'>{value}</a>" for key, value in project_urls.items()) or CONFIG["metadata_value_unavailable"]
+        self.bugs_url = next(
+            (str(value) for key, value in project_urls.items()
+             if "bug" in str(key).casefold() and value),
+            "",
+        )
+        self.bugs_button.setEnabled(bool(self.bugs_url))
         
         # Downloads
         project_downs = info.get("downloads") or {}
@@ -896,6 +910,10 @@ class MainWindow(QMainWindow):
         self.install_button.setIcon(QIcon(resource_path("icons", "button_remove_red.svg")) if installed_data else QIcon(resource_path("icons", "button_add_green.svg")))
         self.update_button.setEnabled(bool(installed_data))
         self.populate_launch_apps(installed_data)
+
+    def open_bugs_page(self) -> None:
+        if self.bugs_url:
+            QDesktopServices.openUrl(QUrl(self.bugs_url))
 
     def populate_launch_apps(self, installed_data: dict) -> None:
         while self.launch_apps_layout.count():
